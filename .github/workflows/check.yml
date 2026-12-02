@@ -42,7 +42,10 @@ jobs:
       - name: Load every theme in a browser
         run: |
           mkdir -p browser
-          curl -fsSL -o browser/check-themes.js https://raw.githubusercontent.com/maxtrax04/outpost/main/tests/browser/check-themes.js
+          # check-themes.js and the files it loads (mvt-fixture.js: the made-up map tile, since Outpost 0.7.0)
+          for file in check-themes.js mvt-fixture.js; do
+            curl -fsSL -o "browser/$file" "https://raw.githubusercontent.com/maxtrax04/outpost/main/tests/browser/$file"
+          done
           docker run --rm --network host -v "$PWD/browser:/work" -w /work \
             -e OUTPOST_URL=http://localhost:8088 \
             mcr.microsoft.com/playwright:v1.49.1-noble \
